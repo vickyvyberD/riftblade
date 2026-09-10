@@ -1,0 +1,16 @@
+# RIFTBLADE — a single self-contained HTML file. No build step, nothing to compile.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+# the game is one big file; let browsers keep it, but always revalidate the HTML
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
